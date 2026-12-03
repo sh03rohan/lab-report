@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Report: Introduction to Programming</title>
+<style>
+:root{--bg:#0f1320;--pn:#161b2e;--pn2:#1d2340;--ln:#2a3250;--tx:#dfe4f5;--mu:#8e98bd;--ac:#9d8cff;--am:#f2b86b;--gr:#7fd4a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--pn)}
+h1{font-size:16px;margin:0;font-weight:650}
+.meta{margin-left:auto;display:flex;gap:14px;color:var(--mu);font-size:12px}
+.meta span[contenteditable]{color:var(--tx);border-bottom:1px dashed var(--ln);padding:0 2px;outline:0}
+.dd{position:relative}
+.dd>button{background:var(--pn2);color:var(--tx);border:1px solid var(--ac);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;min-width:260px;text-align:left;display:flex;justify-content:space-between;gap:10px}
+.dd>button:focus-visible,.dd li:focus-visible{outline:2px solid var(--am)}
+.dd ul{display:none;position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:min(380px,92vw);margin:0;padding:6px;list-style:none;background:var(--pn2);border:1px solid var(--ln);border-radius:10px;box-shadow:0 12px 30px #0008}
+.dd.open ul{display:block}.dd.open .car{transform:rotate(180deg)}
+.dd li{display:flex;gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+.dd li:hover,.dd li.on{background:#2b3358}
+.dd li b{color:var(--ac);min-width:52px;font-weight:600}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.05fr 1.35fr;gap:10px;padding:10px}
+section{background:var(--pn);border:1px solid var(--ln);border-radius:12px;display:flex;flex-direction:column;min-height:0;min-width:0}
+section>h2{margin:0;padding:10px 14px;font-size:13px;font-weight:600;color:var(--ac);border-bottom:1px solid var(--ln)}
+.bd{padding:12px 14px;overflow:auto;flex:1;min-height:0}
+ol{margin:0;padding-left:22px}ol li{margin:0 0 7px}
+pre{margin:0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+.code{background:#0c101c;border:1px solid var(--ln);border-radius:8px;padding:10px;margin-bottom:12px}
+.k{color:#c4a8ff}.s{color:var(--gr)}.c{color:#6b7599;font-style:italic}.n{color:var(--am)}.u{color:var(--am);font-weight:600}
+.out{background:#080b14;border:1px solid var(--ln);border-radius:8px;padding:10px;margin-bottom:10px}
+.out h3{margin:0 0 6px;font-size:12px;color:var(--mu);font-weight:500}
+.note{color:var(--mu);font-size:12px}
+.lbl{font-size:12px;color:var(--mu);margin:0 0 6px}
+*{scrollbar-width:thin;scrollbar-color:#3a4470 transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#343d68;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--ac);background-clip:content-box;border:2px solid transparent}
+::-webkit-scrollbar-corner{background:transparent}
+.cw{position:relative}
+.cp{position:absolute;top:8px;right:8px;z-index:2;background:var(--pn2);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:4px 12px;font:12px system-ui,sans-serif;cursor:pointer}
+.cp:hover{border-color:var(--ac);color:var(--ac)}.cp:focus-visible{outline:2px solid var(--am)}
+.cp.ok{border-color:var(--gr);color:var(--gr)}
+svg{width:100%;height:auto;display:block}
+.sh{fill:var(--pn2);stroke:var(--ac);stroke-width:1.3}.dc{stroke:var(--am)}.tm{stroke:var(--gr)}
+svg text{fill:var(--tx);font:10.5px system-ui,sans-serif;text-anchor:middle;dominant-baseline:middle}
+svg .yn{fill:var(--mu);font-size:9.5px}
+svg path,svg line{stroke:#aab3d6;stroke-width:1.2;fill:none}
+@media(max-width:720px){body{height:auto}main{display:block}section{margin-bottom:10px}.bd{max-height:none}.dd>button{min-width:0;width:100%}.dd{width:100%}}
+@media(min-width:721px){main{height:calc(100vh - 62px)}}
+</style></head><body>
+<header>
+<h1>Lab Report: Introduction to Programming</h1>
+<div class="dd" id="dd"><button id="btn" aria-haspopup="listbox"><span id="cur"></span><span class="car">▾</span></button><ul id="lst" role="listbox"></ul></div>
+<div class="meta"><div>Date: <span contenteditable="true">03 Dec 2026</span></div></div>
+</header>
+<main>
+<section><h2>Pseudocode</h2><div class="bd"><ol id="pc"></ol></div></section>
+<section><h2>Flowchart</h2><div class="bd"><div id="fc"></div><pre id="ex" class="out" style="margin-top:10px"></pre></div></section>
+<section><h2>Code and output</h2><div class="bd"><div class="cw"><button class="cp" id="cp" type="button">Copy</button><pre class="code" id="cd"></pre></div><div id="ot"></div></div></section>
+</main>
+<script>
+const R=String.raw;
+const T=[
+{t:"Grade Evaluator",
+pc:["Start","Read marks","If marks &lt; 0 or marks &gt; 100, print Invalid and go to step 8","Else if marks ≥ 90, print A and go to step 8","Else if marks ≥ 80, print B and go to step 8","Else if marks ≥ 70, print C and go to step 8","Else if marks ≥ 60, print D, otherwise print F","Stop"],
+fc:[["t","Start"],["io","Read marks"],["d","marks<0 or >100?","Print Invalid"],["d","marks >= 90?","Print A"],["d","marks >= 80?","Print B"],["d","marks >= 70?","Print C"],["d","marks >= 60?","Print D"],["p","Print F"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    float marks;  // marks entered by the user
+
+    printf("Enter marks (0-100): ");
+    scanf("%f", &marks);
+
+    // if-else-if ladder, highest grade first
+    if (marks < 0 || marks > 100)
+        printf("Invalid\n");
+    else if (marks >= 90)
+        printf("Grade: A\n");
+    else if (marks >= 80)
+        printf("Grade: B\n");
+    else if (marks >= 70)
+        printf("Grade: C\n");
+    else if (marks >= 60)
+        printf("Grade: D\n");
+    else
+        printf("Grade: F\n");
+
+    return 0;
+}`,
+out:["Enter marks (0-100): «85»\nGrade: B","Enter marks (0-100): «42»\nGrade: F","Enter marks (0-100): «105»\nInvalid"],
+note:"Grade ranges used: A 90+, B 80+, C 70+, D 60+, F below 60."},
+
+{t:"Simple Calculator",
+pc:["Start","Read num1, num2 and operator op","Switch on op","Case +: print num1 + num2","Case -: print num1 - num2","Case *: print num1 * num2","Case /: if num2 = 0 print division by zero error, else print num1 / num2","Default: print invalid operator","Stop"],
+fc:[["t","Start"],["io","Read a, b, op"],["d","op is +?","Print a + b"],["d","op is -?","Print a - b"],["d","op is *?","Print a * b"],["d","op is / and b != 0?","Print a / b"],["d","op is / and b = 0?","Division error"],["p","Print invalid operator"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    double num1, num2;  // the two operands
+    char op;            // operator: + - * /
+
+    printf("Enter two numbers: ");
+    scanf("%lf %lf", &num1, &num2);
+    printf("Enter operator (+, -, *, /): ");
+    scanf(" %c", &op);  // leading space skips the newline
+
+    switch (op) {
+        case '+': printf("Result = %.2f\n", num1 + num2); break;
+        case '-': printf("Result = %.2f\n", num1 - num2); break;
+        case '*': printf("Result = %.2f\n", num1 * num2); break;
+        case '/':
+            if (num2 == 0)  // avoid dividing by zero
+                printf("Error: Division by zero\n");
+            else
+                printf("Result = %.2f\n", num1 / num2);
+            break;
+        default:
+            printf("Error: Invalid operator\n");
+    }
+    return 0;
+}`,
+out:["Enter two numbers: «12 8»\nEnter operator (+, -, *, /): «+»\nResult = 20.00","Enter two numbers: «10 0»\nEnter operator (+, -, *, /): «/»\nError: Division by zero","Enter two numbers: «5 2»\nEnter operator (+, -, *, /): «%»\nError: Invalid operator"]},
+
+{t:"Digit Operations",
+pc:["Start","Read number, set original = number, sum = 0, reverse = 0","While number &gt; 0, repeat steps 4 to 7","digit = number % 10","sum = sum + digit","reverse = reverse * 10 + digit","number = number / 10","Print sum and reverse","If reverse = original, print palindrome, else print not palindrome","Stop"],
+fc:[["t","Start"],["io","Read n"],["p","orig=n, sum=0, rev=0"],["d","n > 0?","","L"],["p","d = n % 10"],["p","sum+=d; rev=rev*10+d"],["p","n = n / 10","","B"],["io","Print sum, rev"],["d","rev == orig?","Palindrome"],["p","Not a palindrome"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    int number, original, digit;
+    int sum = 0, reverse = 0;
+
+    printf("Enter a positive integer: ");
+    scanf("%d", &number);
+    original = number;  // keep a copy for the palindrome check
+
+    while (number > 0) {
+        digit = number % 10;           // last digit
+        sum = sum + digit;             // add to sum
+        reverse = reverse * 10 + digit; // build reverse
+        number = number / 10;          // drop last digit
+    }
+
+    printf("Sum of digits = %d\n", sum);
+    printf("Reverse = %d\n", reverse);
+
+    if (reverse == original)
+        printf("%d is a palindrome\n", original);
+    else
+        printf("%d is not a palindrome\n", original);
+    return 0;
+}`,
+out:["Enter a positive integer: «12321»\nSum of digits = 9\nReverse = 12321\n12321 is a palindrome","Enter a positive integer: «1234»\nSum of digits = 10\nReverse = 4321\n1234 is not a palindrome"]},
+
+{t:"Multiplication Table",
+pc:["Start","Read number","Set i = 1","While i ≤ 10, repeat steps 5 and 6","Print number x i = number * i","i = i + 1","Stop"],
+fc:[["t","Start"],["io","Read n"],["p","i = 1"],["d","i <= 10?","","L"],["io","Print n x i = n*i"],["p","i = i + 1","","B"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    int number, i;
+
+    printf("Enter an integer: ");
+    scanf("%d", &number);
+
+    // print number x 1 up to number x 10
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+    return 0;
+}`,
+out:["Enter an integer: «5»\n5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50","Enter an integer: «12»\n12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120"]},
+
+{t:"Array Statistics",
+pc:["Start","Read n","Read n integers into arr","max = arr[0], min = arr[0], sum = 0","For i = 0 to n - 1: update max and min, sum = sum + arr[i]","average = sum / n","Print max, min, sum, average","Stop"],
+fc:[["t","Start"],["io","Read n"],["io","Read arr[0..n-1]"],["p","max=min=arr[0], sum=0"],["p","i = 0"],["d","i < n?","","L"],["p","update max, min; sum+=arr[i]"],["p","i = i + 1","","B"],["p","avg = sum / n"],["io","Print max,min,sum,avg"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    int arr[100], n, i;
+    int max, min, sum = 0;
+    float average;
+
+    printf("How many numbers? ");
+    scanf("%d", &n);
+
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &arr[i]);
+
+    max = min = arr[0];  // start with the first element
+    for (i = 0; i < n; i++) {
+        if (arr[i] > max) max = arr[i];
+        if (arr[i] < min) min = arr[i];
+        sum += arr[i];
+    }
+    average = (float)sum / n;  // cast to keep decimals
+
+    printf("Maximum = %d\n", max);
+    printf("Minimum = %d\n", min);
+    printf("Sum = %d\n", sum);
+    printf("Average = %.2f\n", average);
+    return 0;
+}`,
+out:["How many numbers? «5»\nEnter 5 integers: «4 9 2 7 5»\nMaximum = 9\nMinimum = 2\nSum = 27\nAverage = 5.40","How many numbers? «4»\nEnter 4 integers: «-3 10 6 1»\nMaximum = 10\nMinimum = -3\nSum = 14\nAverage = 3.50"]},
+
+{t:"Even and Odd Count",
+pc:["Start","Read 10 integers into arr","even = 0, odd = 0","For i = 0 to 9: if arr[i] % 2 = 0 then even = even + 1, else odd = odd + 1","Print even and odd","Stop"],
+fc:[["t","Start"],["io","Read arr[0..9]"],["p","even=0, odd=0, i=0"],["d","i < 10?","","L"],["p","arr[i]%2==0 ? even++ : odd++"],["p","i = i + 1","","B"],["io","Print even, odd"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    int arr[10], i;
+    int even = 0, odd = 0;
+
+    printf("Enter 10 integers: ");
+    for (i = 0; i < 10; i++)
+        scanf("%d", &arr[i]);
+
+    for (i = 0; i < 10; i++) {
+        if (arr[i] % 2 == 0)  // no remainder means even
+            even++;
+        else
+            odd++;
+    }
+
+    printf("Even numbers = %d\n", even);
+    printf("Odd numbers = %d\n", odd);
+    return 0;
+}`,
+out:["Enter 10 integers: «1 2 3 4 5 6 7 8 9 10»\nEven numbers = 5\nOdd numbers = 5","Enter 10 integers: «2 4 6 8 10 12 14 16 18 3»\nEven numbers = 9\nOdd numbers = 1"]},
+
+{t:"Function for Maximum",
+pc:["Start","Read a and b","Call max(a, b)","Inside max: if a &gt; b return a, else return b","Store the returned value in result","Print result","Stop"],
+fc:[["t","Start"],["io","Read a, b"],["p","call max(a, b)"],["d","a > b?","result = a","",5],["p","result = b"],["io","Print result"],["t","End"]],
+code:R`#include <stdio.h>
+
+// returns the larger of two integers
+int max(int a, int b) {
+    if (a > b)
+        return a;
+    return b;
+}
+
+int main() {
+    int first, second;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &first, &second);
+
+    printf("Larger number = %d\n", max(first, second));
+    return 0;
+}`,
+out:["Enter two integers: «15 27»\nLarger number = 27","Enter two integers: «40 -5»\nLarger number = 40"]},
+
+{t:"Recursive Functions",
+pc:["Start","Read n","factorial(n): if n is 0 or 1 return 1, else return n * factorial(n - 1)","fibonacci(n): if n is 0 return 0, if n is 1 return 1, else return fibonacci(n - 1) + fibonacci(n - 2)","Print factorial(n) and fibonacci(n)","Stop"],
+fc:[["t","Start"],["io","Read n"],["p","f = factorial(n)"],["p","fib = fibonacci(n)"],["io","Print f, fib"],["t","End"]],
+ex:" Call stack of factorial(4)\n   TOP OF STACK\n┌─────────────────────────┐\n│ factorial(1)  returns 1 │\n├─────────────────────────┤\n│ factorial(2)  2 x 1 = 2 │\n├─────────────────────────┤\n│ factorial(3)  3 x 2 = 6 │\n├─────────────────────────┤\n│ factorial(4)  4 x 6 = 24│\n├─────────────────────────┤\n│ main()                  │\n└─────────────────────────┘\n Pushed 4, 3, 2, 1; popped 1, 2, 3, 4",
+code:R`#include <stdio.h>
+
+// n! = n * (n-1)!, base case 0! = 1! = 1
+long factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    return n * factorial(n - 1);
+}
+
+// fib(n) = fib(n-1) + fib(n-2), base cases 0 and 1
+int fibonacci(int n) {
+    if (n == 0) return 0;
+    if (n == 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main() {
+    int n;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Factorial of %d = %ld\n", n, factorial(n));
+    printf("Fibonacci(%d) = %d\n", n, fibonacci(n));
+    return 0;
+}`,
+out:["Enter n: «5»\nFactorial of 5 = 120\nFibonacci(5) = 5","Enter n: «7»\nFactorial of 7 = 5040\nFibonacci(7) = 13"]},
+
+{t:"Swapping with Pointers",
+pc:["Start","Declare x = 10 and pointer ptr = address of x","Print x, address of x, and *ptr","Set a = 10, b = 20 and print them (before swap)","Call swap(&a, &b)","Inside swap: temp = *a, *a = *b, *b = temp","Print a and b (after swap)","Stop"],
+fc:[["t","Start"],["p","x = 10; ptr = &x"],["io","Print x, &x, *ptr"],["p","a = 10, b = 20"],["io","Print before swap"],["p","swap(&a, &b)"],["p","temp=*a; *a=*b; *b=temp"],["io","Print after swap"],["t","End"]],
+code:R`#include <stdio.h>
+
+// swaps the values stored at two addresses
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 10;
+    int *ptr = &x;  // ptr stores the address of x
+
+    printf("Value of x = %d\n", x);
+    printf("Address of x = %p\n", (void *)&x);
+    printf("Address in ptr = %p\n", (void *)ptr);
+    printf("Value using *ptr = %d\n", *ptr);
+
+    int a = 10, b = 20;
+    printf("Before swap: a = %d, b = %d\n", a, b);
+    swap(&a, &b);
+    printf("After swap: a = %d, b = %d\n", a, b);
+    return 0;
+}`,
+out:["Value of x = 10\nAddress of x = 0x7ffc1b2e4a3c\nAddress in ptr = 0x7ffc1b2e4a3c\nValue using *ptr = 10\nBefore swap: a = 10, b = 20\nAfter swap: a = 20, b = 10"],
+note:"The address differs on every machine and run, so your screenshot will show its own value."},
+
+{t:"Pointers and Arrays",
+pc:["Start","Read n","Read n integers into arr","ptr = arr (points to arr[0])","Print each element as *(ptr + i) for i = 0 to n - 1","largest = *ptr","For i = 1 to n - 1: if *(ptr + i) &gt; largest then largest = *(ptr + i)","Print largest","Stop"],
+fc:[["t","Start"],["io","Read n, arr[0..n-1]"],["p","ptr = arr"],["p","i = 0"],["d","i < n?","","L"],["io","Print *(ptr + i)"],["p","i = i + 1","","B"],["p","largest = *ptr"],["p","find max using *(ptr + i)"],["io","Print largest"],["t","End"]],
+code:R`#include <stdio.h>
+
+int main() {
+    int arr[100], n, i;
+    int *ptr = arr;  // array name is the address of arr[0]
+
+    printf("How many numbers? ");
+    scanf("%d", &n);
+
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", ptr + i);  // ptr + i is &arr[i]
+
+    printf("Elements: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", *(ptr + i));  // pointer notation
+    printf("\n");
+
+    int largest = *ptr;
+    for (i = 1; i < n; i++) {
+        if (*(ptr + i) > largest)
+            largest = *(ptr + i);
+    }
+    printf("Largest = %d\n", largest);
+    return 0;
+}`,
+out:["How many numbers? «5»\nEnter 5 integers: «12 45 7 33 21»\nElements: 12 45 7 33 21 \nLargest = 45","How many numbers? «4»\nEnter 4 integers: «-8 -3 -15 -1»\nElements: -8 -3 -15 -1 \nLargest = -1"]}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function hl(c){return esc(c).replace(/(\/\/.*)|("(?:\\.|[^"\\])*")|(#include.*)|\b(int|float|double|char|long|void|return|if|else|for|while|switch|case|break|default)\b|\b(\d+)\b/g,(m,a,b,i,k,n)=>a?`<span class="c">${m}</span>`:b?`<span class="s">${m}</span>`:i?`<span class="k">${m}</span>`:k?`<span class="k">${m}</span>`:`<span class="n">${m}</span>`)}
+function flow(N){
+ const cx=150,W=182,H=34,G=28,P=[];let y=10;
+ N.forEach(n=>{const h=n[0]=="d"?54:H;P.push({y,h,m:y+h/2});y+=h+G});
+ const last=N.length-1,E=P[last].m;let s=`<svg viewBox="0 0 430 ${y-G+12}"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#aab3d6;stroke:none"/></marker></defs>`;
+ const ar=(d)=>`<path d="${d}" marker-end="url(#ah)"/>`;
+ N.forEach((n,i)=>{const p=P[i],[t,x,side,f,jn]=n,tg=P[jn??last].m;
+  if(t=="t")s+=`<rect class="sh tm" x="${cx-60}" y="${p.y}" width="120" height="${p.h}" rx="17"/>`;
+  else if(t=="p")s+=`<rect class="sh" x="${cx-W/2}" y="${p.y}" width="${W}" height="${p.h}" rx="4"/>`;
+  else if(t=="io")s+=`<polygon class="sh" points="${cx-W/2+10},${p.y} ${cx+W/2+10},${p.y} ${cx+W/2-10},${p.y+p.h} ${cx-W/2-10},${p.y+p.h}"/>`;
+  else s+=`<polygon class="sh dc" points="${cx},${p.y} ${cx+95},${p.m} ${cx},${p.y+p.h} ${cx-95},${p.m}"/>`;
+  s+=`<text x="${cx}" y="${p.m}">${esc(x)}</text>`;
+  if(i<last&&f!="B")s+=ar(`M${cx} ${p.y+p.h}V${P[i+1].y}`);
+  if(t=="d"){s+=`<text class="yn" x="${cx+12}" y="${p.y+p.h+14}">${side?"No":"Yes"}</text>`;
+   if(side){s+=ar(`M${cx+95} ${p.m}H285`)+`<text class="yn" x="266" y="${p.m-7}">Yes</text><rect class="sh" x="285" y="${p.m-15}" width="110" height="30" rx="4"/><text x="340" y="${p.m}">${esc(side)}</text><path d="M395 ${p.m}H410"/><path d="M410 ${p.m}V${tg}"/>`}
+   if(f=="L"){const j=N.findIndex((q,k)=>k>i&&q[3]=="B"),r=N[j+1][0]=="t"?cx+60:cx+W/2;
+    s+=ar(`M${cx-W/2} ${P[j].m}H25V${p.m}H${cx-95}`)+ar(`M${cx+95} ${p.m}H290V${P[j+1].m}H${r}`)+`<text class="yn" x="${cx+112}" y="${p.m-7}">No</text>`}
+   }
+ });
+ [...new Set(N.filter(n=>n[2]).map(n=>n[4]??last))].forEach(j=>{s+=ar(`M410 ${P[j].m}H${N[j][0]=="t"?cx+60:cx+W/2}`)});
+ return s+"</svg>"}
+T.forEach(t=>{t.code=t.code.replace(/^[ \t]*\/\/.*\n/gm,"").replace(/[ \t]*\/\/.*$/gm,"")});
+const dd=$("dd"),lst=$("lst");let cur=0,tm;
+$("cp").onclick=async()=>{const txt=T[cur].code,b=$("cp");let ok=false;
+ try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+ b.textContent=ok?"Copied ✓":"Press Ctrl+C";b.classList.toggle("ok",ok);clearTimeout(tm);tm=setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1600)};
+T.forEach((t,i)=>{const li=document.createElement("li");li.tabIndex=0;li.setAttribute("role","option");li.innerHTML=`<b>Task ${i+1}</b><span>${t.t}</span>`;li.onclick=()=>show(i);li.onkeydown=e=>{if(e.key=="Enter")show(i)};lst.appendChild(li)});
+$("btn").onclick=e=>{e.stopPropagation();dd.classList.toggle("open")};
+document.onclick=()=>dd.classList.remove("open");
+function show(i){const t=T[i];dd.classList.remove("open");
+ [...lst.children].forEach((l,k)=>l.classList.toggle("on",k==i));
+ $("cur").textContent=`Task ${i+1}: ${t.t}`;
+ $("pc").innerHTML=t.pc.map(s=>`<li>${s}</li>`).join("");
+ $("fc").innerHTML=flow(t.fc);
+ $("ex").style.display=t.ex?"block":"none";$("ex").textContent=t.ex||"";
+ cur=i;$("cd").innerHTML=hl(t.code);
+ $("ot").innerHTML=t.out.map((o,k)=>`<div class="out"><h3>${t.out.length>1?"Test case "+(k+1):"Output"}</h3><pre>${esc(o).replace(/«(.*?)»/g,'<span class="u">$1</span>')}</pre></div>`).join("")+(t.note?`<p class="note">${t.note}</p>`:"");
+ document.querySelectorAll(".bd").forEach(b=>b.scrollTop=0);document.title=`Task ${i+1}: ${t.t}`}
+show(0);
+</script></body></html>
